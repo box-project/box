@@ -144,7 +144,7 @@ final class Printer
 
         $message = sprintf(
             '%s%s%s',
-            $this->supportColors && isset($this->styles[$style]) ? $this->styles[$style] : '',
+            $this->supportColors && null !== $style && isset($this->styles[$style]) ? $this->styles[$style] : '',
             $message,
             $this->supportColors ? $this->styles['reset'] : ''
         );
