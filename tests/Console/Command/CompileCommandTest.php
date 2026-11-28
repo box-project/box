@@ -1158,7 +1158,16 @@ class CompileCommandTest extends FileSystemTestCase
 
             OUTPUT;
 
-        $this->assertSameOutput($expected, ExitCode::SUCCESS);
+        $this->assertSameOutput(
+            $expected,
+            ExitCode::SUCCESS,
+            // composer/xdebug-handler 3.1.0 logs the extending class it uses.
+            static fn (string $output): string => preg_replace(
+                '/^\[debug\] Using extending class \(.+\)\R/m',
+                '',
+                $output,
+            ),
+        );
 
         self::assertDirectoryExists('.box_dump');
 
