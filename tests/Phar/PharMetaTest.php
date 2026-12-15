@@ -14,12 +14,16 @@ declare(strict_types=1);
 
 namespace KevinGH\Box\Phar;
 
+use ErrorException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use PHPUnit\Framework\TestCase;
+use function array_keys;
+use function restore_error_handler;
 use function rtrim;
 use function Safe\file_get_contents;
+use function set_error_handler;
 use const PHP_VERSION_ID;
 
 /**
@@ -515,6 +519,41 @@ final class PharMetaTest extends TestCase
                 ],
             ),
         ];
+    }
+
+    public function test_it_does_not_emit_deprecations_when_reading_a_phar(): void
+    {
+        $phar = PharFactory::create(self::FIXTURES_DIR.'/../phar/simple-phar.phar');
+
+        set_error_handler(
+            static function (int $severity, string $message, string $file, int $line): never {
+                throw new ErrorException($message, 0, $severity, $file, $line);
+            },
+            E_DEPRECATED | E_USER_DEPRECATED,
+        );
+
+        try {
+            $pharMeta = PharMeta::fromPhar($phar, null);
+        } finally {
+            restore_error_handler();
+        }
+
+        self::assertSame(CompressionAlgorithm::NONE, $pharMeta->compression);
+    }
+
+    public function test_it_sorts_files_meta_by_path(): void
+    {
+        $phar = PharFactory::create(self::FIXTURES_DIR.'/../phar/unsorted-phar.phar');
+
+        $pharMeta = PharMeta::fromPhar($phar, null);
+
+        self::assertSame(
+            [
+                'd.php',
+                'd/x.php',
+            ],
+            array_keys($pharMeta->filesMeta),
+        );
     }
 
     private static function getStub(string $path): string

@@ -28,7 +28,7 @@ use function Safe\json_encode;
 use function Safe\realpath;
 use function sprintf;
 use function var_export;
-use const SORT_LOCALE_STRING;
+use const SORT_STRING;
 
 /**
  * Represents the PHAR metadata (partially). The goal is to capture enough information to interpret a PHAR
@@ -131,7 +131,7 @@ final readonly class PharMeta
             $filesMeta,
         );
 
-        ksort($filesMeta, SORT_LOCALE_STRING);
+        ksort($filesMeta, SORT_STRING);
 
         return $filesMeta;
     }

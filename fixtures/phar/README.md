@@ -32,3 +32,12 @@ simple-phar-openssl-sign.phar:
 
 corrupted-phar-altered-stub.phar: vim the file and add a comment in the stub section
 corrupted-phar-altered-binary.phar: open the file in the text editor and add characters after the part identified as an included file
+
+
+unsorted-phar.phar:
+
+```php
+$phar = new Phar('unsorted-phar.phar');
+$phar->addFromString('d/x.php', "<?php\n");
+$phar->addFromString('d.php', "<?php\n");
+```
