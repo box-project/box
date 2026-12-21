@@ -35,7 +35,7 @@ jobs:
                     persist-credentials: false
 
             -   name: Setup PHP
-                uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+                uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
                 with:
                     php-version: '8.5'
                     ini-values: phar.readonly=0
@@ -64,7 +64,7 @@ jobs:
 
             -   name: Import GPG key
                 if: github.event_name == 'release'
-                uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7.0.0
+                uses: crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb # v7.1.0
                 with:
                     gpg_private_key: ${{ secrets.GPG_KEY_41539BBD4020945DB378F98B2DF45277AEF09A2F }}
                     passphrase: ${{ secrets.GPG_KEY_41539BBD4020945DB378F98B2DF45277AEF09A2F_PASSPHRASE }}
@@ -122,7 +122,7 @@ jobs:
         if: github.event_name == 'release'
         steps:
             -   name: Update Homebrew formula
-                uses: dawidd6/action-homebrew-bump-formula@b12d2bc99c46444125e606142f28200ec71a1214 # v10
+                uses: dawidd6/action-homebrew-bump-formula@346ef10bbd55df1c9c70fbaa6b016d26876eefb1 # v11
                 with:
                     token: ${{ secrets.BOX_HOMEBREW_TAP_TOKEN }}
                     tap: box-project/box
@@ -143,7 +143,7 @@ jobs:
                     persist-credentials: false
 
             -   name: Setup PHP
-                uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+                uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
                 with:
                     php-version: '8.2'
 
@@ -168,7 +168,7 @@ jobs:
 
             -   name: Login to Docker Container Registry
                 if: github.event_name == 'release'
-                uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+                uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
                 with:
                     username: ${{ env.DOCKERHUB_USERNAME }}
                     password: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -188,7 +188,7 @@ jobs:
 
             -   name: Login to GitHub Container Registry
                 if: github.event_name != 'release'
-                uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+                uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
                 with:
                     registry: ghcr.io
                     username: ${{ github.actor }}
