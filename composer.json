@@ -27,7 +27,7 @@
         "composer/xdebug-handler": "^3.0.3",
         "fidry/console": "^0.6.0",
         "fidry/filesystem": "^1.2.1",
-        "humbug/php-scoper": "^0.18.14",
+        "humbug/php-scoper": "^0.19.0",
         "justinrainbow/json-schema": "^6.2.0",
         "nikic/iter": "^2.2",
         "phpdocumentor/reflection-docblock": "^5.4",
