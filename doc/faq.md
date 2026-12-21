@@ -6,6 +6,7 @@
    1. [Autoloading Composer](#autoloading-composer)
 2. [Detecting that you are inside a PHAR](#detecting-that-you-are-inside-a-phar)
 3. [Building a PHAR with Box as a dependency](#building-a-phar-with-box-as-a-dependency)
+4. [Shipping a PHAR without its source code](#shipping-a-phar-without-its-source-code)
 
 
 ## What is the canonical way to write a CLI entry file?
@@ -145,6 +146,27 @@ to be excluded (as it becomes an empty directory). To circumvent that, you will 
 Note that as a result you may want to use the [`force-autodiscovery`][force-autodiscovery] setting.
 
 
+## Shipping a PHAR without its source code
+
+The [compactors][compactors] only remove comments and whitespace, and the files of a PHAR can be extracted. To
+ship a PHAR without its source code, encrypt the files with a PHP encoder before compiling them, and run the PHAR
+with the encoder's loader.
+
+Encrypted files hide their class declarations: the autoloader Box dumps from them would miss every class. Dump it
+before encrypting the files instead (`composer dump-autoload --classmap-authoritative`), then compile the encrypted
+files without dumping it again, listing the directories to include:
+
+```json
+{
+    "dump-autoload": false,
+    "directories": ["src", "vendor"]
+}
+```
+
+For example, [CaraPHPace][caraphpace-box] encrypts files that run from a PHAR, including a PHAR appended to a static
+PHP binary.
+
+
 <br />
 <hr />
 
@@ -152,6 +174,8 @@ Note that as a result you may want to use the [`force-autodiscovery`][force-auto
 
 
 [httpoxy]: https://httpoxy.org/
+[caraphpace-box]: https://caraphpace.dev/docs/static#phars-built-with-box
+[compactors]: ./configuration.md#compactors-compactors
 [force-autodiscovery]: ./configuration.md#force-auto-discovery-force-autodiscovery
 [phar-running]: https://www.php.net/manual/en/phar.running.php
 [phpdbg]: https://www.php.net/manual/en/book.phpdbg.php
